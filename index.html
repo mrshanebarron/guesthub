@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seaside Retreat — Guest Guide</title>
+    <link rel="stylesheet" href="app.css">
+    <script defer src="alpine.min.js"></script>
+</head>
+<body x-data="guestHub()" :class="dark ? 'bg-slate text-slate-text' : 'bg-cream text-dark'">
+
+    <!-- Header -->
+    <header :class="dark ? 'bg-slate-surface border-white/5' : 'bg-white border-amber/10'" class="sticky top-0 z-50 border-b backdrop-blur-sm">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div>
+                <h1 class="font-display text-lg leading-tight">Seaside Retreat</h1>
+                <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs">Your Digital Guest Guide</p>
+            </div>
+            <button @click="dark = !dark; localStorage.setItem('guesthub-dark', dark)"
+                    :class="dark ? 'bg-sky/10 text-sky border-sky/20' : 'bg-sand text-amber border-amber/20'"
+                    class="text-xs px-3 py-1.5 rounded-full border transition-all">
+                <span x-text="dark ? 'Modern' : 'Cozy'"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="images/hero.jpg" alt="" class="w-full h-full object-cover opacity-15">
+            <div class="absolute inset-0" :class="dark ? 'bg-gradient-to-b from-slate/80 via-slate/95 to-slate' : 'bg-gradient-to-b from-cream/80 via-cream/95 to-cream'"></div>
+        </div>
+        <div :class="dark ? 'from-sky/5 to-transparent' : 'from-amber/5 to-transparent'" class="bg-gradient-to-br py-12 px-4 relative">
+            <div class="max-w-3xl mx-auto text-center">
+                <p :class="dark ? 'text-sky' : 'text-amber'" class="text-xs font-medium tracking-[0.2em] uppercase mb-2">Welcome Home</p>
+                <h2 class="font-display text-3xl md:text-4xl mb-3">Seaside Retreat</h2>
+                <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-sm mb-1">3 Bedrooms &middot; 2 Bathrooms &middot; Oceanfront</p>
+                <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-sm">123 Coastal Drive, Oceanside, CA 92054</p>
+            </div>
+        </div>
+
+        <!-- Property Quick Stats -->
+        <div class="max-w-3xl mx-auto px-4 -mt-2">
+            <div :class="dark ? 'card-modern' : 'card-cozy'" class="grid grid-cols-3 divide-x" :class="dark ? 'divide-white/5' : 'divide-amber/10'">
+                <div class="p-4 text-center">
+                    <p :class="dark ? 'text-sky' : 'text-amber'" class="font-display text-xl">3:00 PM</p>
+                    <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs mt-0.5">Check-in</p>
+                </div>
+                <div class="p-4 text-center">
+                    <p :class="dark ? 'text-sky' : 'text-amber'" class="font-display text-xl">11:00 AM</p>
+                    <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs mt-0.5">Checkout</p>
+                </div>
+                <div class="p-4 text-center">
+                    <p :class="dark ? 'text-sky' : 'text-amber'" class="font-display text-xl">6</p>
+                    <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs mt-0.5">Max Guests</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs Navigation -->
+    <nav class="max-w-3xl mx-auto px-4 mt-8 mb-6">
+        <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+            <template x-for="t in tabs" :key="t.id">
+                <button @click="tab = t.id"
+                        :class="tab === t.id
+                            ? (dark ? 'tab-btn-active-modern' : 'tab-btn-active-cozy')
+                            : (dark ? 'tab-btn-inactive-modern' : 'tab-btn-inactive-cozy')"
+                        class="tab-btn"
+                        x-text="t.label">
+                </button>
+            </template>
+        </div>
+    </nav>
+
+    <!-- Tab Content -->
+    <main class="max-w-3xl mx-auto px-4 pb-20">
+
+        <!-- CHECK-IN TAB -->
+        <div x-show="tab === 'checkin'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div :class="dark ? 'card-modern' : 'card-cozy'" class="p-6 space-y-6">
+                <div>
+                    <h3 class="font-display text-xl mb-4">Getting In</h3>
+                    <div class="space-y-4">
+                        <div :class="dark ? 'bg-sky/5 border-sky/10' : 'bg-sand/50 border-amber/10'" class="rounded-lg border p-4">
+                            <p :class="dark ? 'text-sky' : 'text-amber'" class="text-xs font-medium uppercase tracking-wider mb-1">Door Code</p>
+                            <div class="flex items-center justify-between">
+                                <p class="font-display text-2xl tracking-wider">4829#</p>
+                                <button @click="copyText('4829#')"
+                                        :class="dark ? 'text-sky hover:bg-sky/10' : 'text-amber hover:bg-sand'"
+                                        class="text-xs px-3 py-1 rounded-lg transition-colors">
+                                    <span x-text="copied === '4829#' ? 'Copied!' : 'Copy'"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid gap-3">
+                            <div :class="dark ? 'border-white/5' : 'border-amber/10'" class="border-b pb-3">
+                                <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs uppercase tracking-wider mb-1">Lockbox Location</p>
+                                <p class="text-sm">Mounted behind the mailbox post, left side of the front porch. Combination: 4829</p>
+                            </div>
+                            <div :class="dark ? 'border-white/5' : 'border-amber/10'" class="border-b pb-3">
+                                <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs uppercase tracking-wider mb-1">Parking</p>
+                                <p class="text-sm">Driveway fits 2 cars. Additional street parking is free and unrestricted.</p>
+                            </div>
+                            <div :class="dark ? 'border-white/5' : 'border-amber/10'" class="border-b pb-3">
+                                <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs uppercase tracking-wider mb-1">Check-in Time</p>
+                                <p class="text-sm">Anytime after 3:00 PM. Early check-in available upon request (text host).</p>
+                            </div>
+                            <div>
+                                <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs uppercase tracking-wider mb-1">First Steps</p>
+                                <ol class="text-sm space-y-1 list-decimal list-inside">
+                                    <li>Enter through the front door using the code above</li>
+                                    <li>Disarm the alarm panel in the hallway — same code: 4829</li>
+                                    <li>The AC thermostat is in the living room — set to your comfort</li>
+                                    <li>Fresh towels and linens are on each bed</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOUSE RULES TAB -->
+        <div x-show="tab === 'rules'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div :class="dark ? 'card-modern' : 'card-cozy'" class="p-6 space-y-5">
+                <h3 class="font-display text-xl">House Rules</h3>
+                <div class="space-y-3">
+                    <template x-for="rule in rules" :key="rule.title">
+                        <div :class="dark ? 'border-white/5' : 'border-amber/10'" class="border-b pb-3 last:border-0">
+                            <div class="flex items-start gap-3">
+                                <span class="text-lg mt-0.5" x-text="rule.icon"></span>
+                                <div>
+                                    <p class="font-medium text-sm" x-text="rule.title"></p>
+                                    <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs mt-0.5" x-text="rule.detail"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div :class="dark ? 'bg-sky/5 border-sky/10' : 'bg-sand/50 border-amber/10'" class="rounded-lg border p-4 mt-4">
+                    <p class="font-medium text-sm mb-2">Checkout Checklist</p>
+                    <ul :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs space-y-1.5">
+                        <li>&#9744; Strip beds and leave linens in the laundry room</li>
+                        <li>&#9744; Run the dishwasher if full</li>
+                        <li>&#9744; Take out all trash to the bins at the side of the house</li>
+                        <li>&#9744; Lock all doors and windows</li>
+                        <li>&#9744; Set thermostat to 76&deg;F</li>
+                        <li>&#9744; Return keys to the lockbox</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- WI-FI TAB -->
+        <div x-show="tab === 'wifi'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div :class="dark ? 'card-modern' : 'card-cozy'" class="p-6 text-center">
+                <div :class="dark ? 'text-sky' : 'text-amber'" class="text-4xl mb-4">&#9889;</div>
+                <h3 class="font-display text-xl mb-6">Wi-Fi Connection</h3>
+
+                <div :class="dark ? 'bg-sky/5 border-sky/10' : 'bg-sand/50 border-amber/10'" class="rounded-xl border p-6 mb-4 inline-block w-full max-w-sm">
+                    <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs uppercase tracking-wider mb-1">Network Name</p>
+                    <p class="font-display text-lg mb-4">SeaSide_Guest</p>
+
+                    <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs uppercase tracking-wider mb-1">Password</p>
+                    <div class="flex items-center justify-center gap-3">
+                        <p class="font-mono text-xl tracking-widest">Beach2026!</p>
+                    </div>
+
+                    <button @click="copyText('Beach2026!')"
+                            :class="dark
+                                ? 'bg-sky text-white hover:bg-sky-light'
+                                : 'bg-amber text-white hover:bg-amber-light'"
+                            class="mt-4 px-6 py-2.5 rounded-lg text-sm font-medium transition-colors w-full">
+                        <span x-text="copied === 'Beach2026!' ? 'Copied to Clipboard!' : 'Copy Password'"></span>
+                    </button>
+                </div>
+
+                <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs mt-4">Speed: ~100 Mbps down / 20 Mbps up &middot; Router is in the living room cabinet</p>
+            </div>
+        </div>
+
+        <!-- LOCAL SPOTS TAB -->
+        <div x-show="tab === 'local'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div class="space-y-4">
+                <div class="flex gap-2 overflow-x-auto pb-2">
+                    <button @click="spotFilter = 'all'"
+                            :class="spotFilter === 'all'
+                                ? (dark ? 'badge-modern ring-1 ring-sky/30' : 'badge-cozy ring-1 ring-amber/30')
+                                : (dark ? 'text-slate-muted' : 'text-warm')"
+                            class="text-xs px-3 py-1 rounded-full whitespace-nowrap">All</button>
+                    <template x-for="cat in ['Food', 'Beach', 'Shopping', 'Activities']" :key="cat">
+                        <button @click="spotFilter = cat"
+                                :class="spotFilter === cat
+                                    ? (dark ? 'badge-modern ring-1 ring-sky/30' : 'badge-cozy ring-1 ring-amber/30')
+                                    : (dark ? 'text-slate-muted' : 'text-warm')"
+                                class="text-xs px-3 py-1 rounded-full whitespace-nowrap"
+                                x-text="cat"></button>
+                    </template>
+                </div>
+
+                <template x-for="spot in filteredSpots()" :key="spot.name">
+                    <div :class="dark ? 'spot-card-modern' : 'spot-card-cozy'">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span :class="dark ? 'badge-modern' : 'badge-cozy'" x-text="spot.category"></span>
+                                    <span :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs" x-text="spot.distance"></span>
+                                </div>
+                                <p class="font-medium text-sm" x-text="spot.name"></p>
+                                <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs mt-0.5" x-text="spot.note"></p>
+                            </div>
+                            <a :href="spot.maps" target="_blank" rel="noopener"
+                               :class="dark ? 'text-sky hover:bg-sky/10' : 'text-amber hover:bg-sand'"
+                               class="shrink-0 text-xs px-3 py-1.5 rounded-lg transition-colors">
+                                Open Map &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- EMERGENCY TAB -->
+        <div x-show="tab === 'emergency'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div :class="dark ? 'card-modern' : 'card-cozy'" class="p-6 space-y-5">
+                <h3 class="font-display text-xl">Emergency Contacts</h3>
+                <div class="space-y-3">
+                    <template x-for="contact in emergencyContacts" :key="contact.label">
+                        <div :class="dark ? 'border-white/5' : 'border-amber/10'" class="border-b pb-3 last:border-0">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-sm" x-text="contact.label"></p>
+                                    <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs mt-0.5" x-text="contact.note"></p>
+                                </div>
+                                <a :href="'tel:' + contact.phone.replace(/\s/g, '')"
+                                   :class="dark
+                                       ? 'bg-sky/10 text-sky border-sky/20 hover:bg-sky/20'
+                                       : 'bg-sand text-amber border-amber/20 hover:bg-amber/10'"
+                                   class="text-xs px-3 py-1.5 rounded-lg border transition-colors whitespace-nowrap"
+                                   x-text="contact.phone">
+                                </a>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div :class="dark ? 'bg-red-500/5 border-red-500/10' : 'bg-red-50 border-red-100'" class="rounded-lg border p-4">
+                    <p class="text-sm font-medium text-red-500 mb-1">In case of emergency, call 911 first.</p>
+                    <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs">Then notify your host so we can assist with anything you need.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer :class="dark ? 'bg-slate-surface border-white/5' : 'bg-white border-amber/10'" class="border-t py-8 px-4 text-center">
+        <p :class="dark ? 'text-slate-muted' : 'text-warm'" class="text-xs">Questions? Text your host anytime.</p>
+        <a href="tel:+16195550147" :class="dark ? 'text-sky' : 'text-amber'" class="font-display text-lg">+1 (619) 555-0147</a>
+        <p :class="dark ? 'text-slate-muted/50' : 'text-warm/50'" class="text-xs mt-4">Seaside Retreat &middot; Oceanside, CA</p>
+    </footer>
+
+    <script>
+    function guestHub() {
+        return {
+            dark: localStorage.getItem('guesthub-dark') === 'true',
+            tab: 'checkin',
+            copied: null,
+            spotFilter: 'all',
+
+            tabs: [
+                { id: 'checkin', label: 'Check-in' },
+                { id: 'rules', label: 'House Rules' },
+                { id: 'wifi', label: 'Wi-Fi' },
+                { id: 'local', label: 'Local Spots' },
+                { id: 'emergency', label: 'Emergency' },
+            ],
+
+            rules: [
+                { icon: '\u{1F556}', title: 'Quiet Hours', detail: '10:00 PM \u2013 8:00 AM. Please keep noise to a minimum for our neighbors.' },
+                { icon: '\u{1F6AD}', title: 'No Smoking', detail: 'Strictly no smoking indoors. Outdoor patio ashtray provided.' },
+                { icon: '\u{1F43E}', title: 'Pets Welcome', detail: 'Well-behaved dogs under 50 lbs. $50 pet fee applies. No cats, sorry!' },
+                { icon: '\u{1F5D1}', title: 'Trash', detail: 'Collection is Tuesday and Friday. Bins are at the side of the house. Recycling goes in the blue bin.' },
+                { icon: '\u{1F3B5}', title: 'Music & Parties', detail: 'No parties or events. Background music is fine at reasonable volume.' },
+                { icon: '\u{1F6BF}', title: 'Pool & Hot Tub', detail: 'Open 8 AM \u2013 10 PM. No glass near the pool. Towels in the outdoor cabinet.' },
+                { icon: '\u{1F512}', title: 'Security', detail: 'Lock all doors when leaving. Alarm code is the same as the door code: 4829.' },
+                { icon: '\u{1F6D2}', title: 'Kitchen', detail: 'Help yourself to coffee, tea, and basic condiments. Please replace anything you finish.' },
+            ],
+
+            spots: [
+                { name: 'The Compass Rose', category: 'Food', distance: '0.3 mi', note: 'Upscale seafood. Reservation recommended for dinner.', maps: 'https://maps.google.com/?q=The+Compass+Rose+Oceanside+CA' },
+                { name: 'Bagby Beer Company', category: 'Food', distance: '0.8 mi', note: 'Craft brewery with great pub food. Family friendly.', maps: 'https://maps.google.com/?q=Bagby+Beer+Company+Oceanside+CA' },
+                { name: 'Sunrise Tacos', category: 'Food', distance: '0.2 mi', note: 'Cash-only taco stand. Best fish tacos in town.', maps: 'https://maps.google.com/?q=Sunrise+Tacos+Oceanside+CA' },
+                { name: 'Oceanside Pier Beach', category: 'Beach', distance: '0.5 mi', note: 'Main beach with pier. Surfboard rentals available.', maps: 'https://maps.google.com/?q=Oceanside+Pier+Beach+CA' },
+                { name: 'Buccaneer Beach', category: 'Beach', distance: '0.1 mi', note: 'Closest beach. Less crowded, great for morning walks.', maps: 'https://maps.google.com/?q=Buccaneer+Beach+Oceanside+CA' },
+                { name: 'Carlsbad State Beach', category: 'Beach', distance: '3.2 mi', note: 'Beautiful tide pools at low tide. Worth the short drive.', maps: 'https://maps.google.com/?q=Carlsbad+State+Beach+CA' },
+                { name: 'Oceanside Farmers Market', category: 'Shopping', distance: '0.9 mi', note: 'Thursday mornings, 9 AM \u2013 1 PM. Fresh produce and local crafts.', maps: 'https://maps.google.com/?q=Oceanside+Farmers+Market+CA' },
+                { name: 'Seabird Coffee', category: 'Food', distance: '0.4 mi', note: 'Best morning coffee spot. Try the cold brew.', maps: 'https://maps.google.com/?q=Seabird+Coffee+Oceanside+CA' },
+                { name: 'LEGOLAND California', category: 'Activities', distance: '8 mi', note: 'Great for families. Buy tickets online to skip the line.', maps: 'https://maps.google.com/?q=LEGOLAND+California' },
+                { name: 'Heritage Park', category: 'Activities', distance: '1.2 mi', note: 'Quiet park with walking trails. Dogs welcome on leash.', maps: 'https://maps.google.com/?q=Heritage+Park+Oceanside+CA' },
+            ],
+
+            emergencyContacts: [
+                { label: 'Your Host (Mike)', phone: '+1 619 555 0147', note: 'Text preferred. Available 8 AM \u2013 10 PM.' },
+                { label: 'Backup Host (Sarah)', phone: '+1 619 555 0298', note: 'If Mike is unavailable.' },
+                { label: 'Tri-City Medical Center', phone: '+1 760 724 8411', note: 'Nearest hospital \u2014 2.4 miles away.' },
+                { label: 'Oceanside Police (Non-Emergency)', phone: '+1 760 435 4900', note: 'For non-emergency reports.' },
+                { label: 'Poison Control', phone: '+1 800 222 1222', note: '24/7 hotline.' },
+            ],
+
+            filteredSpots() {
+                if (this.spotFilter === 'all') return this.spots;
+                return this.spots.filter(s => s.category === this.spotFilter);
+            },
+
+            copyText(text) {
+                navigator.clipboard.writeText(text);
+                this.copied = text;
+                setTimeout(() => this.copied = null, 2000);
+            }
+        }
+    }
+    </script>
+
+</body>
+</html>

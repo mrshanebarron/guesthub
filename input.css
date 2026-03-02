@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+}
+
+@layer components {
+  .tab-btn {
+    @apply px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 whitespace-nowrap;
+  }
+  .tab-btn-active-cozy {
+    @apply bg-amber text-white shadow-md;
+  }
+  .tab-btn-inactive-cozy {
+    @apply bg-sand/60 text-warm hover:bg-sand hover:text-dark;
+  }
+  .tab-btn-active-modern {
+    @apply bg-sky text-white shadow-md;
+  }
+  .tab-btn-inactive-modern {
+    @apply bg-slate-surface text-slate-muted hover:bg-slate-surface/80 hover:text-slate-text;
+  }
+  .card-cozy {
+    @apply bg-white border border-amber/10 rounded-xl shadow-sm;
+  }
+  .card-modern {
+    @apply bg-slate-surface border border-white/5 rounded-xl;
+  }
+  .spot-card-cozy {
+    @apply bg-white border border-amber/10 rounded-lg p-4 hover:shadow-md transition-shadow;
+  }
+  .spot-card-modern {
+    @apply bg-slate-surface border border-white/5 rounded-lg p-4 hover:border-sky/30 transition-colors;
+  }
+  .badge-cozy {
+    @apply inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-sand text-amber;
+  }
+  .badge-modern {
+    @apply inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-sky/10 text-sky;
+  }
+}
